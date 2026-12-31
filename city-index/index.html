@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>City index, a team project</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="home" href="../">Yunshu Gao, data work</a></header>
+<main id="m"><h1>City index, a team project</h1><p id="s" role="status">Opening the slides.</p></main>
+<script>
+(async () => {
+  const say = t => { document.getElementById('s').textContent = t; };
+  const k = (location.hash.match(/^#k=([\w-]{22})$/) || [])[1];
+  if (!k) return say('These slides open only from the link in my resume. If you typed the address, please click the link in the PDF, or ask me for it.');
+  try {
+    const raw = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/') + '=='), c => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const r = await fetch('slides.bin'); if (!r.ok) throw new Error('load');
+    const b = new Uint8Array(await r.arrayBuffer());
+    const p = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12), additionalData: new TextEncoder().encode('city-index')}, key, b.slice(12));
+    document.getElementById('m').innerHTML = new TextDecoder().decode(p);
+  } catch (e) {
+    say(e.message === 'load' ? 'The slides did not load. Please refresh the page.' : 'This link is not complete or no longer works. Please ask me for a new one.');
+  }
+})();
+</script>
+</body>
+</html>

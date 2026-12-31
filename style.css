@@ -1,0 +1,27 @@
+:root{--ink:#1b2430;--soft:#4c5766;--blue:#1f5aa6;--line:#d5dbe3;--pale:#eef2f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.6 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+header,main,footer{max-width:880px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{padding-top:22px;padding-bottom:14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+header a.home{font-weight:650;color:var(--ink);text-decoration:none;margin-right:auto}
+a{color:var(--blue)} a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1{font-size:clamp(1.65rem,4.2vw,2.3rem);line-height:1.2;margin:34px 0 10px;text-wrap:balance}
+h2{font-size:1.28rem;line-height:1.3;margin:42px 0 8px;text-wrap:balance}
+p,ul,ol{max-width:68ch;margin:0 0 14px}
+.when{color:var(--soft);font-size:.95rem}
+.lead{font-size:1.14rem}
+figure{margin:22px 0 26px}
+figcaption{max-width:68ch;color:var(--soft);font-size:.95rem;margin-top:8px}
+.wide{overflow-x:auto} .wide svg{display:block;width:100%;min-width:600px;height:auto}
+img{max-width:100%;height:auto;display:block;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;align-items:start}
+.pair figure{margin:0} .pair{margin:22px 0 26px}
+.one{max-width:560px}
+.big{font-weight:650;font-size:1.1rem}
+table{border-collapse:collapse;font-size:.96rem;font-variant-numeric:tabular-nums;margin:6px 0 18px}
+th,td{text-align:left;padding:7px 18px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right}
+summary{cursor:pointer;color:var(--blue);margin:4px 0 10px}
+.list{list-style:none;padding:0;max-width:none} .list li{padding:20px 0;border-bottom:1px solid var(--line)}
+.list a{font-size:1.18rem;font-weight:650} .list p{margin:4px 0 0}
+footer{color:var(--soft);font-size:.92rem;padding-top:18px;padding-bottom:40px;margin-top:46px;border-top:1px solid var(--line)}

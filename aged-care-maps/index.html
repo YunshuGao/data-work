@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Older people and aged care in Shanghai: maps from my thesis</title>
+<meta name="description" content="Maps from a master's thesis in demography, explained in English.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="home" href="../">Yunshu Gao, data work</a><a href="../job-ads/">Job ads</a><a href="../attendance/">School attendance</a><a href="../aged-care-maps/">Aged care maps</a></header>
+<main>
+
+<h1>Older people and aged care in Shanghai: maps from my thesis</h1>
+<p class="when">Master’s thesis in demography, Zhejiang University, June 2022</p>
+<p class="lead">I wanted to know where older people live, and how long it takes them to reach aged care. The population comes from mobile phone data, which I compared with the census first. The phone data missed many older people, so I corrected the age groups before I drew any map.</p>
+<p><a class="big" href="thesis-2022.pdf">Read the full thesis (PDF, 162 pages, 9 MB)</a><br>It is written in Chinese. The first two pages are a guide in English, with the results and the figures to look at first. Below are six of the maps, explained in English.</p>
+<h2>How long the drive takes</h2>
+<figure class="one"><img src="driving-time.png" width="682" height="879" alt="Map of Shanghai. Sub-districts in the city centre are palest, under 15 minutes. The outer east coast and the islands are darkest.">
+<figcaption>Average driving time in minutes from each sub-district to the aged care homes in its own district. Pale means under 15 minutes. The darkest colour means an hour or more.</figcaption></figure>
+<p>A straight line on a map does not show how long a trip takes, because of rivers, bridges and traffic routes. So I used Python to ask a map service for the driving time of each trip. In the city centre the average is under 15 minutes. On the islands in the river mouth it is much longer.</p>
+<h2>Where older people live has changed</h2>
+<div class="pair"><figure><img src="clusters-2010.png" width="693" height="908" alt="Map for 2010. A large red cluster covers the city centre."><figcaption>2010 census</figcaption></figure>
+<figure><img src="clusters-2019.png" width="694" height="908" alt="Map from phone data for 2019. The centre is no longer red. Red areas lie in a ring around it."><figcaption>Phone data, July 2019</figcaption></figure></div>
+<p>Red areas are clusters with many people aged 65 and over, and blue areas are clusters with few. In 2010 the cluster was in the city centre. In the phone data it lies in the districts around the centre.</p>
+<h2>Where the services are</h2>
+<div class="pair"><figure><img src="day-care.png" width="670" height="553" alt="Density map of day care centres. The city centre is red."><figcaption>Day care centres for older people</figcaption></figure>
+<figure><img src="meals.png" width="667" height="553" alt="Density map of meal services. The city centre and parts of the north-west are red."><figcaption>Places that provide meals for older people</figcaption></figure></div>
+<p>Red means many services close together. Most of them are still in the city centre, although the largest groups of older people now live further out.</p>
+<h2>Where there is no service nearby</h2>
+<figure class="one"><img src="no-service.png" width="713" height="899" alt="Map with blue squares spread around the city centre.">
+<figcaption>Each blue square is 500 by 500 metres.</figcaption></figure>
+<p>I divided the city into squares and looked for the ones where more than 500 older people live but there is no community service for them. There were 2,286. Most are in the ring around the centre, so that is where I suggested looking for new sites.</p>
+<h2>What each chapter does</h2>
+<div class="wide"><table><tr><th>Chapter</th><th>Open the PDF</th><th>What it does</th></tr>
+<tr><td>1. Introduction</td><td><a href="thesis-2022.pdf#page=17">page 1</a></td><td>Sets the question, explains the terms and reviews earlier studies</td></tr>
+<tr><td>2. How to measure fairness</td><td><a href="thesis-2022.pdf#page=44">page 28</a></td><td>Chooses the tests for each level of the map</td></tr>
+<tr><td>3. Correcting the phone data</td><td><a href="thesis-2022.pdf#page=63">page 47</a></td><td>Compares the phone data with the census and corrects the age groups</td></tr>
+<tr><td>4. Who has access and who does not</td><td><a href="thesis-2022.pdf#page=89">page 73</a></td><td>Maps older people and services, and tests each area. Most of the maps are here</td></tr>
+<tr><td>5. Where new services could go</td><td><a href="thesis-2022.pdf#page=126">page 110</a></td><td>Uses two algorithms to suggest 47 sites for care homes and 3,475 squares for community services</td></tr>
+<tr><td>6. Conclusions</td><td><a href="thesis-2022.pdf#page=143">page 127</a></td><td>Sums up the results, the limits and the next steps</td></tr></table></div>
+<h2>Data and tools</h2>
+<p>The phone data held totals for small areas, never single people. A person’s home was taken as the place where the phone stayed longest at night in one month. I used Python for the driving times and ArcGIS for the maps. The data is not published here. The title page, the signature pages and the thanks are left out of the PDF, because they hold a student number and other people’s names and signatures.</p>
+
+</main>
+<footer>Yunshu Gao, Sydney. I built these pages with Claude Code in December 2026. The code and the small data files are on <a href="https://github.com/YunshuGao/data-work">GitHub</a>.</footer>
+</body>
+</html>
